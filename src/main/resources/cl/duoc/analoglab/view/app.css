@@ -151,3 +151,181 @@
 .button-danger:hover {
     -fx-background-color: #ffe4e1;
 }
+
+/* La paleta cálida recuerda el papel y las cajas de película del laboratorio. */
+.app-root {
+    -fx-background-color: #f4efe4;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.top-bar {
+    -fx-background-color: #203b32;
+    -fx-border-color: transparent transparent #c08b4e transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 22 26 20 26;
+}
+
+.top-bar .page-title {
+    -fx-text-fill: #fffaf0;
+    -fx-font-size: 27px;
+}
+
+.top-bar .eyebrow {
+    -fx-text-fill: #e6b66e;
+    -fx-letter-spacing: 1.5px;
+}
+
+.top-bar .muted {
+    -fx-text-fill: #d3ddd4;
+}
+
+.content {
+    -fx-spacing: 18px;
+}
+
+.search-field,
+.text-field,
+.combo-box,
+.date-picker,
+.text-area {
+    -fx-background-color: #fffdf8;
+    -fx-border-color: #d8cdbb;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-text-fill: #29352e;
+    -fx-prompt-text-fill: #8c9288;
+}
+
+.text-field,
+.combo-box,
+.date-picker {
+    -fx-min-height: 38px;
+}
+
+.search-field {
+    -fx-padding: 11px 14px;
+}
+
+.text-field:focused,
+.combo-box:focused,
+.date-picker:focused,
+.text-area:focused {
+    -fx-border-color: #b57a38;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, #b57a3828, 8, 0.15, 0, 1);
+}
+
+.table-view {
+    -fx-background-color: #fffdf8;
+    -fx-border-color: #ded4c5;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, #29352e12, 12, 0.12, 0, 3);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #eee6d8;
+    -fx-background-radius: 9px 9px 0 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #435449;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 4px;
+}
+
+.table-row-cell {
+    -fx-cell-size: 39px;
+    -fx-background-color: #fffdf8;
+    -fx-border-color: transparent transparent #eee8dd transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #fbf8f1;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #f2ead8;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #dce8df;
+}
+
+.table-row-cell:filled:selected .text {
+    -fx-fill: #203b32;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #858b80;
+    -fx-font-size: 13px;
+}
+
+.titled-pane > .title {
+    -fx-background-color: #ede5d7;
+    -fx-border-color: #ded4c5;
+    -fx-text-fill: #2c4035;
+}
+
+.titled-pane > .content {
+    -fx-background-color: #fffdf8;
+    -fx-border-color: #ded4c5;
+}
+
+.form-card {
+    -fx-background-color: #fffdf8;
+    -fx-padding: 18px;
+}
+
+.section-label {
+    -fx-text-fill: #536859;
+    -fx-font-size: 12px;
+}
+
+.feedback {
+    -fx-text-fill: #586458;
+}
+
+.button-primary {
+    -fx-background-color: #bd7d36;
+    -fx-text-fill: #fffaf0;
+    -fx-background-radius: 7px;
+    -fx-padding: 10px 17px;
+}
+
+.button-primary:hover {
+    -fx-background-color: #a96828;
+    -fx-effect: dropshadow(gaussian, #55351530, 8, 0.15, 0, 2);
+}
+
+.button-secondary {
+    -fx-background-color: #e8eee8;
+    -fx-text-fill: #30483a;
+    -fx-border-color: #cbd7cd;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #dbe6dc;
+}
+
+.button-danger {
+    -fx-background-color: #fbefeb;
+    -fx-text-fill: #99463b;
+    -fx-border-color: #e7c7bf;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+}
+
+.button-danger:hover {
+    -fx-background-color: #f5ded7;
+}
+
+.button-primary:focused,
+.button-secondary:focused,
+.button-danger:focused {
+    -fx-border-color: #bd7d36;
+    -fx-border-width: 2px;
+}
