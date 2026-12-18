@@ -23,10 +23,10 @@ public abstract class MaterialFotografico {
         this.estado = estado;
     }
 
-    // Método abstracto
+    // Cada tipo de película nos cuenta qué revelado necesita.
     public abstract String obtenerTipoRevelado();
 
-    // Getters
+    // Estos son los datos que comparten todos los rollos.
     public int getIdMaterial() {
         return idMaterial;
     }
@@ -51,7 +51,7 @@ public abstract class MaterialFotografico {
         return estado;
     }
 
-    // Setters
+    // Y aquí se pueden actualizar cuando cambian.
     public void setIdMaterial(int idMaterial) {
         this.idMaterial = idMaterial;
     }
