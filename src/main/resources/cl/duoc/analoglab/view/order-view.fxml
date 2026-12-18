@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="1120.0" styleClass="app-root"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.analoglab.controller.PedidoController">
+    <top>
+        <VBox spacing="12.0" styleClass="top-bar">
+            <Label styleClass="eyebrow" text="OPERACIÓN DEL LABORATORIO"/>
+            <HBox alignment="CENTER_LEFT" spacing="14.0">
+                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                    <Label styleClass="page-title" text="Pedidos"/>
+                    <Label styleClass="muted" text="Cada pedido corresponde a un rollo físico y a un cliente."/>
+                </VBox>
+                <TextField fx:id="filterField" prefWidth="300.0"
+                           promptText="Filtrar pedidos…" styleClass="search-field"/>
+                <Button onAction="#refreshOrders" styleClass="button-secondary" text="Actualizar"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="16.0" styleClass="content">
+            <TableView fx:id="orderTable" minHeight="240.0" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" prefWidth="65.0" text="Pedido"/>
+                    <TableColumn fx:id="clientColumn" prefWidth="165.0" text="Cliente"/>
+                    <TableColumn fx:id="materialColumn" prefWidth="220.0" text="Rollo"/>
+                    <TableColumn fx:id="serviceColumn" prefWidth="180.0" text="Servicio"/>
+                    <TableColumn fx:id="receivedColumn" prefWidth="115.0" text="Recepción"/>
+                    <TableColumn fx:id="deliveryColumn" prefWidth="115.0" text="Entrega"/>
+                    <TableColumn fx:id="stateColumn" prefWidth="125.0" text="Estado"/>
+                </columns>
+                <placeholder>
+                    <Label styleClass="muted" text="No hay pedidos registrados."/>
+                </placeholder>
+            </TableView>
+            <TitledPane animated="false" expanded="true" text="Crear o editar pedido">
+                <content>
+                    <VBox spacing="12.0" styleClass="form-card">
+                        <GridPane hgap="12.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="110.0"/>
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="220.0"/>
+                                <ColumnConstraints minWidth="110.0"/>
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="220.0"/>
+                            </columnConstraints>
+                            <Label text="Cliente" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <ComboBox fx:id="clientCombo" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                                <Button onAction="#addClient" styleClass="button-secondary" text="+"/>
+                            </HBox>
+                            <Label text="Rollo disponible" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                            <ComboBox fx:id="materialCombo" maxWidth="Infinity"
+                                      GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                            <Label text="Servicio" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <ComboBox fx:id="serviceCombo" maxWidth="Infinity"
+                                      GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            <Label text="Cantidad" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                            <TextField fx:id="quantityField" promptText="1"
+                                       GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                            <Label text="Fecha de recepción" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <DatePicker fx:id="receivedDatePicker" maxWidth="Infinity"
+                                        GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                            <Label text="Fecha de entrega" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                            <DatePicker fx:id="deliveryDatePicker" maxWidth="Infinity"
+                                        GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+                            <Label text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            <ComboBox fx:id="stateCombo" maxWidth="Infinity"
+                                      GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                            <Label text="Observaciones" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                            <TextArea fx:id="observationsArea" prefRowCount="2" wrapText="true"
+                                      GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+                        </GridPane>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label fx:id="feedbackLabel" styleClass="feedback" text=""/>
+                            <HBox alignment="CENTER_RIGHT" spacing="8.0" HBox.hgrow="ALWAYS">
+                                <Button onAction="#clearForm" styleClass="button-secondary" text="Limpiar"/>
+                                <Button fx:id="deleteButton" onAction="#deleteOrder"
+                                        styleClass="button-danger" text="Eliminar" disable="true"/>
+                                <Button fx:id="updateButton" onAction="#updateOrder"
+                                        styleClass="button-secondary" text="Guardar cambios"
+                                        disable="true"/>
+                                <Button onAction="#saveOrder" styleClass="button-primary"
+                                        text="Registrar pedido"/>
+                            </HBox>
+                        </HBox>
+                    </VBox>
+                </content>
+            </TitledPane>
+        </VBox>
+    </center>
+    <padding>
+        <Insets bottom="18.0" left="22.0" right="22.0" top="18.0"/>
+    </padding>
+</BorderPane>
