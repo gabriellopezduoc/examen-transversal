@@ -48,3 +48,16 @@ db.properties
 .env
 .env.*
 !.env.example
+
+# Instrucciones y notas locales para asistentes de IA (no incluir en la entrega)
+AGENTS.md
+**/AGENTS.md
+CLAUDE.md
+**/CLAUDE.md
+GEMINI.md
+**/GEMINI.md
+.opencode/
+.cursor/
+.github/copilot-instructions.md
+docs/PLAN_DESARROLLO.md
+docs/ai/

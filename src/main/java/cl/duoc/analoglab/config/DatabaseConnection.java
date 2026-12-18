@@ -9,12 +9,12 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
-// Esta clase abre la conexión con MySQL.
-// Los datos también se pueden cambiar desde las variables del sistema.
+// Aquí concentramos los datos que necesita AnalogLab para conectarse a MySQL.
+// Si configuras otros valores en tu equipo, la aplicación también los puede usar.
 public final class DatabaseConnection {
 
     private static final String DEFAULT_URL =
-            "jdbc:mysql://localhost:3306/laboratorio_analogico"
+            "jdbc:mysql://localhost:3306/analoglab"
                     + "?useSSL=false&serverTimezone=UTC"
                     + "&allowPublicKeyRetrieval=true";
     private static final String DEFAULT_USER = "root";
@@ -22,10 +22,10 @@ public final class DatabaseConnection {
     private static final Map<String, String> ENV_FILE_VALUES = loadEnvFile();
 
     private DatabaseConnection() {
-        // No es necesario crear objetos de esta clase.
+        // La conexión se obtiene directamente desde esta clase.
     }
 
-    // Abre una conexión nueva con la base de datos.
+    // Aquí abrimos una conexión nueva para que el DAO la cierre al terminar.
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(
                 getEnvironmentValue("ANALOGLAB_DB_URL", DEFAULT_URL),
@@ -42,7 +42,7 @@ public final class DatabaseConnection {
         return value == null || value.isBlank() ? defaultValue : value;
     }
 
-    // Lee las variables del archivo .env si existe.
+    // Si hay un .env local, aquí buscamos la configuración de MySQL.
     private static Map<String, String> loadEnvFile() {
         Map<String, String> values = new HashMap<>();
         Path envFile = Path.of(".env");
